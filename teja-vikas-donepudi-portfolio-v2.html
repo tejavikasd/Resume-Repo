@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teja Vikas Donepudi Portfolio</title>
+  <meta name="description" content="Portfolio of Teja Vikas Donepudi, Software Engineer specializing in Generative AI, LLM systems, MLOps, and machine learning." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec;
+      --color-border: #d4d1ca; --color-divider: #dcd9d5; --color-text: #28251d; --color-text-muted: #6f6d68;
+      --color-text-faint: #afaea9; --color-text-inverse: #f9f8f4; --color-primary: #01696f; --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #cedcd8; --shadow-sm: 0 1px 2px rgba(0,0,0,.06); --shadow-md: 0 10px 30px rgba(0,0,0,.08);
+      --shadow-lg: 0 18px 50px rgba(0,0,0,.12); --content-default: 1120px;
+      --font-body: 'Satoshi', Inter, sans-serif; --font-display: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #111315; --color-surface: #171a1d; --color-surface-2: #1d2125; --color-surface-offset: #23282d;
+      --color-border: #2e343a; --color-divider: #252b30; --color-text: #eef2f5; --color-text-muted: #a4afb8;
+      --color-text-faint: #6d7680; --color-text-inverse: #111315; --color-primary: #61c0bb; --color-primary-hover: #8cd5d0;
+      --color-primary-highlight: rgba(97,192,187,.12); --shadow-sm: 0 1px 2px rgba(0,0,0,.2); --shadow-md: 0 10px 30px rgba(0,0,0,.28);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; font-family: var(--font-body); font-size: var(--text-base); line-height: 1.65;
+      color: var(--color-text); background:
+      radial-gradient(circle at top right, rgba(97,192,187,.16), transparent 28%),
+      radial-gradient(circle at left 20%, rgba(87,123,255,.10), transparent 24%),
+      var(--color-bg);
+    }
+    img, svg { display:block; max-width:100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: none; background: none; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    .skip-link {
+      position:absolute; left:-999px; top:var(--space-4); background:var(--color-primary); color:var(--color-text-inverse);
+      padding:var(--space-3) var(--space-4); border-radius:var(--radius-full); z-index:999;
+    }
+    .skip-link:focus { left:var(--space-4); }
+    .container { width:min(calc(100% - 2rem), var(--content-default)); margin:0 auto; }
+    .site-header {
+      position:sticky; top:0; z-index:20; backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      border-bottom:1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); min-height:76px; }
+    .brand { display:flex; align-items:center; gap:var(--space-3); font-weight:700; }
+    .brand-mark {
+      width:42px; height:42px; border-radius:14px; display:grid; place-items:center; color:var(--color-primary);
+      background:linear-gradient(135deg, var(--color-primary-highlight), transparent);
+      border:1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+    }
+    .nav-links { display:flex; align-items:center; gap:var(--space-5); color:var(--color-text-muted); }
+    .nav-links a:hover { color:var(--color-text); }
+    .theme-toggle {
+      width:44px; height:44px; border-radius:999px; border:1px solid var(--color-border); display:grid; place-items:center;
+      background:var(--color-surface);
+    }
+    .hero { padding: clamp(4rem, 10vw, 8rem) 0 var(--space-16); }
+    .hero-grid { display:grid; grid-template-columns: 1.3fr .9fr; gap:var(--space-10); align-items:end; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:var(--space-2); padding:0.45rem 0.8rem; border-radius:999px;
+      background:var(--color-primary-highlight); color:var(--color-primary); font-size:var(--text-sm); font-weight:700;
+      border:1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-border)); margin-bottom:var(--space-5);
+    }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.03em; }
+    h1 { font-size: var(--text-3xl); max-width: 11ch; }
+    .hero p { margin-top: var(--space-5); max-width: 62ch; color: var(--color-text-muted); }
+    .hero-actions, .social-links, .contact-links { display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-6); }
+    .btn {
+      min-height:48px; padding:0.9rem 1.15rem; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+      font-size:var(--text-sm); font-weight:700; transition:transform .18s ease, background .18s ease, border-color .18s ease; border:1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background:var(--color-primary); color:var(--color-text-inverse); }
+    .btn-primary:hover { background:var(--color-primary-hover); }
+    .btn-secondary { background:var(--color-surface); border-color:var(--color-border); }
+    .hero-card, .card {
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent); border:1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+      border-radius: 24px; box-shadow: var(--shadow-md);
+    }
+    .hero-card { padding:var(--space-8); }
+    .hero-stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-4); margin-top:var(--space-6); }
+    .stat { padding:var(--space-4); border-radius:18px; background:var(--color-surface-2); border:1px solid var(--color-divider); }
+    .stat strong { display:block; font-size:var(--text-xl); font-family:var(--font-display); }
+    .stat span { color:var(--color-text-muted); font-size:var(--text-sm); }
+    section { padding: var(--space-16) 0; }
+    .section-head { display:flex; justify-content:space-between; gap:var(--space-5); align-items:end; margin-bottom:var(--space-8); }
+    .section-head p { color:var(--color-text-muted); max-width:52ch; }
+    h2 { font-size: var(--text-2xl); }
+    .grid-2, .about-grid { display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-6); }
+    .card { padding:var(--space-6); }
+    .project-card { display:flex; flex-direction:column; gap:var(--space-4); min-height:100%; }
+    .project-top { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3); }
+    .project-tag, .pill {
+      display:inline-flex; align-items:center; padding:.42rem .7rem; border-radius:999px; font-size:var(--text-xs); font-weight:700;
+      background:var(--color-primary-highlight); color:var(--color-primary);
+    }
+    .muted { color: var(--color-text-muted); }
+    .timeline { display:grid; gap:var(--space-5); }
+    .timeline-item { padding:var(--space-6); border-radius:22px; background:var(--color-surface); border:1px solid var(--color-border); }
+    .timeline-top { display:flex; justify-content:space-between; gap:var(--space-4); flex-wrap:wrap; margin-bottom:var(--space-4); }
+    .timeline-item ul { padding-left:1.1rem; color:var(--color-text-muted); display:grid; gap:0.6rem; }
+    .skills-wrap { display:flex; flex-wrap:wrap; gap:var(--space-3); }
+    .skill-chip { padding:0.7rem 0.9rem; border-radius:16px; background:var(--color-surface); border:1px solid var(--color-border); font-size:var(--text-sm); }
+    .contact-card { padding:var(--space-8); text-align:center; background:linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)), var(--color-surface)); }
+    footer { padding: var(--space-8) 0 var(--space-10); color:var(--color-text-muted); }
+    .reveal { opacity:0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .about-grid { grid-template-columns: 1fr; }
+      .section-head, .nav { align-items:flex-start; }
+      .nav { flex-wrap:wrap; padding: var(--space-3) 0; }
+      .nav-links { order:3; width:100%; overflow:auto; padding-bottom:var(--space-2); }
+      h1 { max-width: 13ch; }
+    }
+    @media (max-width: 640px) {
+      .container { width:min(calc(100% - 1.25rem), var(--content-default)); }
+      .hero { padding-top: var(--space-12); }
+      .hero-card, .card, .timeline-item, .contact-card { padding:var(--space-5); }
+      .hero-stat-grid { grid-template-columns:1fr; }
+      .btn { width:100%; }
+      .hero-actions { flex-direction:column; }
+      .contact-links { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      .reveal, .reveal.visible, .btn:hover { transition:none; transform:none; opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7.5h16"/>
+            <path d="M8 12h8"/>
+            <path d="M10.5 16.5h3"/>
+            <path d="M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 19.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5Z"/>
+          </svg>
+        </span>
+        <span>Teja Vikas Donepudi</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">Software Engineer • Generative AI • MLOps</div>
+          <h1>Designing premium AI products with measurable engineering impact.</h1>
+          <p>
+            I’m Teja Vikas Donepudi, a software engineer specializing in agentic AI, LLM applications, machine learning, and cloud deployment. I build high-signal products that combine strong model quality, production-grade backend systems, and measurable performance improvements across latency, cost, and accuracy.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:tejavikasdonepudi@gmail.com">Email me</a>
+            <a class="btn btn-secondary" href="https://github.com/tejavikasd" target="_blank" rel="noopener noreferrer">View GitHub</a>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/teja-vikas-donepudi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="./Vick_s_Resume.pdf" download>Download resume</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Profile highlights">
+          <div class="pill">Based in Irving, Texas</div>
+          <div style="display:grid; gap:1rem; margin-top:1rem; margin-bottom:1rem;"><div class="pill" style="width:max-content;">Open to AI engineering and ML platform roles</div><p class="muted" style="margin:0; max-width:40ch;">Recent work spans agentic workflows, RAG systems, inference optimization, MLOps pipelines, and cloud deployments across production environments.</p></div><div class="hero-stat-grid">
+            <div class="stat"><strong>3+</strong><span>engineering roles across AI, ML, and data systems</span></div>
+            <div class="stat"><strong>35%</strong><span>query latency reduction in agentic AI workflows</span></div>
+            <div class="stat"><strong>91%</strong><span>F1 score on BERT-based moderation model</span></div>
+            <div class="stat"><strong>200+</strong><span>concurrent requests supported in deployed RAG API</span></div>
+          </div>
+          <div class="social-links">
+            <a class="btn btn-secondary" href="tel:+15512477262">551-247-7262</a>
+            <a class="btn btn-secondary" href="#contact">Let’s connect</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="section-head"><div><h2>About</h2></div></div>
+          <p class="muted">
+            My work spans agentic AI systems, retrieval-augmented generation, transformer-based NLP, deep learning, MLOps, and cloud deployment. I enjoy taking ideas from experimentation to production by combining model design, system optimization, and reliable engineering.
+          </p>
+          <p class="muted" style="margin-top:1rem;">
+            I earned a Master’s in Computer Science from the New Jersey Institute of Technology after completing a Bachelor of Technology in Computer Science at Vellore Institute of Technology. Across recent roles, I have focused on LLM applications, applied ML, and scalable backend services.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3 style="font-size:var(--text-xl); margin-bottom:1rem;">Education</h3>
+          <div style="display:grid; gap:1rem;">
+            <div>
+              <strong>New Jersey Institute of Technology</strong>
+              <p class="muted">Master’s in Computer Science • Aug 2022 – Dec 2023 • Newark, NJ</p>
+            </div>
+            <div>
+              <strong>Vellore Institute of Technology</strong>
+              <p class="muted">Bachelor of Technology in Computer Science • Jul 2018 – May 2022 • Amaravati, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="highlights">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Selected impact</h2>
+            <p>A quick snapshot of outcomes across production AI systems, model quality, and deployment engineering.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-xl); margin-bottom:1rem;">Production AI</h3>
+            <p class="muted">Built multi-agent and retrieval-augmented systems using ReACT, LangChain, Pinecone, and OpenAI APIs, reducing query latency by about 35% compared with baseline LLM calls.</p>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-xl); margin-bottom:1rem;">Model performance</h3>
+            <p class="muted">Delivered strong quality outcomes across moderation, vision, and anomaly detection, including 91% F1 for hate speech detection, 92% image classification accuracy, and 96.3% cyberattack detection accuracy.</p>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-xl); margin-bottom:1rem;">Inference and cost</h3>
+            <p class="muted">Improved efficiency with KV-cache tuning, dynamic batching, and pipeline optimization, reducing inference costs by around 30% while cutting p95 latency by 40ms.</p>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-xl); margin-bottom:1rem;">MLOps delivery</h3>
+            <p class="muted">Created practical deployment workflows with Flask, Docker, DVC, MLflow, AWS ECS, and SageMaker to support reproducibility, retraining, and faster production iteration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Experience</h2>
+            <p>Recent roles focused on AI product engineering, model development, inference optimization, and deployment workflows.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 style="font-size:var(--text-xl);">Echospark Technologies</h3>
+                <p class="muted">Software Engineer • Feb 2025 – Present • Plano, TX</p>
+              </div>
+              <span class="project-tag">Agentic AI</span>
+            </div>
+            <ul>
+              <li>Architected end-to-end agentic AI systems using ReACT, RAG, LangChain, and Pinecone for multi-step reasoning, document analysis, and real-time retrieval.</li>
+              <li>Built conversational AI workflows with OpenAI APIs and a BERT-based hate speech detection model that reached 91% F1-score while improving engagement by 25%.</li>
+              <li>Optimized LLM inference with KV-cache management and dynamic batching, reducing inference cost by about 30% and lowering p95 latency by 40ms.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 style="font-size:var(--text-xl);">Progress Solutions</h3>
+                <p class="muted">Software Engineer • Jan 2024 – Jan 2025 • Irving, TX</p>
+              </div>
+              <span class="project-tag">Applied ML</span>
+            </div>
+            <ul>
+              <li>Trained and fine-tuned XGBoost, LightGBM, and neural models across classification, regression, and clustering tasks, improving hold-out accuracy by an average of 12%.</li>
+              <li>Implemented CNN and Transformer architectures in PyTorch, reaching 92% test accuracy on image tasks and reducing overfitting by around 18%.</li>
+              <li>Established MLOps workflows with DVC, MLflow, and AWS SageMaker retraining pipelines to reduce model staleness-related accuracy degradation by roughly 15%.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 style="font-size:var(--text-xl);">Shiash Info Pvt Limited</h3>
+                <p class="muted">Software Engineer • Jan 2022 – May 2022 • Chennai, India</p>
+              </div>
+              <span class="project-tag">Data + ML</span>
+            </div>
+            <ul>
+              <li>Built Python ETL pipelines for 500K+ agricultural records using Pandas, NumPy, and SQL, cutting preparation time by 50%.</li>
+              <li>Developed scikit-learn crop-yield prediction models and automated reporting workflows, reducing manual effort by 40%.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Projects</h2>
+            <p>Selected work showing applied LLM engineering, retrieval systems, cybersecurity modeling, and production deployment.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card project-card reveal" style="background:linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)), var(--color-surface));">
+            <div class="project-top">
+              <div>
+                <h3 style="font-size:var(--text-xl);">LegiMed AI</h3>
+                <p class="muted">Medical legal summarizer</p>
+              </div>
+              <span class="project-tag">RAG</span>
+            </div>
+            <p class="muted">
+              Built a full-stack retrieval-augmented generation pipeline with LangChain and Pinecone for 10K+ medical-legal documents, improving answer relevancy to 88% RAGAS from a 61% baseline.
+            </p>
+            <p class="muted">
+              Deployed a Flask REST API with async endpoints and Redis caching to support 200+ concurrent requests while keeping p99 latency under 800ms.
+            </p>
+            <div class="skills-wrap">
+              <span class="skill-chip">LangChain</span><span class="skill-chip">Pinecone</span><span class="skill-chip">Flask</span><span class="skill-chip">Redis</span><span class="skill-chip">RAG</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-top">
+              <div>
+                <h3 style="font-size:var(--text-xl);">Cyberattack Pattern Detection</h3>
+                <p class="muted">GANs + transformer anomaly detection</p>
+              </div>
+              <span class="project-tag">Security ML</span>
+            </div>
+            <p class="muted">
+              Developed a GAN-based threat simulation workflow generating 200K+ synthetic attack scenarios across 12 categories, then trained a transformer-based anomaly detector to reach 96.3% detection accuracy with a 0.4% false-positive rate.
+            </p>
+            <p class="muted">
+              Containerized the full pipeline with Docker Compose and automated retraining and alerting, reducing manual intervention by 30% and cutting mean detection time by 18 minutes.
+            </p>
+            <div class="skills-wrap">
+              <span class="skill-chip">PyTorch</span><span class="skill-chip">Flask</span><span class="skill-chip">React</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">Docker</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Skills</h2>
+            <p>A technical stack centered on AI systems, machine learning, cloud platforms, and data engineering.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-lg); margin-bottom:1rem;">Generative AI & LLMs</h3>
+            <div class="skills-wrap">
+              <span class="skill-chip">RAG</span><span class="skill-chip">ReACT</span><span class="skill-chip">Agentic Systems</span><span class="skill-chip">LangChain</span><span class="skill-chip">Pinecone</span><span class="skill-chip">Prompt Optimization</span><span class="skill-chip">Fine-Tuning</span><span class="skill-chip">OpenAI API</span><span class="skill-chip">KV-Cache Optimization</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-lg); margin-bottom:1rem;">ML & Deep Learning</h3>
+            <div class="skills-wrap">
+              <span class="skill-chip">PyTorch</span><span class="skill-chip">TensorFlow</span><span class="skill-chip">Keras</span><span class="skill-chip">Scikit-learn</span><span class="skill-chip">XGBoost</span><span class="skill-chip">LightGBM</span><span class="skill-chip">Transformers</span><span class="skill-chip">BERT</span><span class="skill-chip">GANs</span><span class="skill-chip">Diffusion Models</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-lg); margin-bottom:1rem;">Backend & MLOps</h3>
+            <div class="skills-wrap">
+              <span class="skill-chip">Python</span><span class="skill-chip">Flask</span><span class="skill-chip">FastAPI</span><span class="skill-chip">Docker</span><span class="skill-chip">Kubernetes</span><span class="skill-chip">MLflow</span><span class="skill-chip">Kubeflow</span><span class="skill-chip">CI/CD</span><span class="skill-chip">DVC</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:var(--text-lg); margin-bottom:1rem;">Cloud & Data</h3>
+            <div class="skills-wrap">
+              <span class="skill-chip">AWS</span><span class="skill-chip">SageMaker</span><span class="skill-chip">GCP Vertex AI</span><span class="skill-chip">Azure</span><span class="skill-chip">Snowflake</span><span class="skill-chip">Databricks</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">MongoDB</span><span class="skill-chip">SQL</span><span class="skill-chip">ETL Pipelines</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card card reveal">
+          <div class="pill" style="margin:0 auto; width:max-content;">Open to software engineering and AI opportunities</div>
+          <h2 style="margin-top:1rem;">Let’s build something useful.</h2>
+          <p class="muted" style="max-width:44ch; margin:1rem auto 0;">
+            If you are hiring for AI engineering, machine learning, or backend platform work, I’d be glad to connect and discuss products, systems, and ideas.
+          </p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:tejavikasdonepudi@gmail.com">tejavikasdonepudi@gmail.com</a>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/teja-vikas-donepudi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="./Vick_s_Resume.pdf" download>Download resume</a>
+            <a class="btn btn-secondary" href="https://github.com/tejavikasd" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <p>© 2026 Teja Vikas Donepudi • Premium portfolio v2.</p>
+      <p>Focused on AI systems, ML engineering, and product-minded execution.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      const renderIcon = () => {
+        toggle.innerHTML = mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      };
+      renderIcon();
+      toggle.addEventListener('click', function () {
+        mode = mode === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', mode);
+        renderIcon();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        if (i === 0) return;
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
